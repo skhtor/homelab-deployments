@@ -14,8 +14,9 @@ helmCharts:
   valuesInline:
     ingress:
       enabled: false
-      defaultSettings:
-        backupTarget: "nfs://192.168.20.21:/mnt/user/longhorn-backup"
+    defaultBackupStore:
+      backupTarget: "nfs://192.168.20.21:/mnt/user/longhorn-backup"
+      pollInterval: 300
     persistence:
       defaultClassReplicaCount: 1
       reclaimPolicy: Retain
