@@ -1,0 +1,12 @@
+# Talos enforces the "baseline" Pod Security level by default. Pods in this
+# namespace need hostPath, host networking or privileged mode, so it is labeled
+# privileged. Delete=false stops ArgoCD from deleting the namespace (and every
+# PVC in it) if this Application is ever removed.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: longhorn-system
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false

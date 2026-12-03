@@ -9,5 +9,6 @@ helmCharts:
   repo: https://metallb.github.io/metallb
 
 resources:
+  - ./resources/namespace.yaml
   - ./resources/ip-address-pool.yaml
   - ./resources/l2-advertisement.yaml

@@ -10,3 +10,6 @@ helmCharts:
   valuesInline:
     storageClass:
       create: false
+
+resources:
+  - ./resources/namespace.yaml
