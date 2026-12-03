@@ -21,3 +21,8 @@ helmCharts:
     persistence:
       defaultClassReplicaCount: 2
       reclaimPolicy: Retain
+    # ArgoCD runs this Helm pre-upgrade hook as PreSync, before the chart's
+    # ServiceAccount exists, so the sync hangs on a fresh install. Longhorn's
+    # docs recommend disabling it under ArgoCD/Flux.
+    preUpgradeChecker:
+      jobEnabled: false
