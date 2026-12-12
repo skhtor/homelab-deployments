@@ -32,11 +32,15 @@ route:
         sectionName: https
     hostnames:
       - foosball.sass.home
-    additionalRules:
-      - backendRefs:
-          - name: foosball-elo-api
-            port: 8080
-        matches:
+    rules:
+      # /api goes to the API service; everything else to this UI.
+      - matches:
           - path:
               type: PathPrefix
               value: /api
+        backendRefs:
+          - name: foosball-elo-api
+            port: 8080
+      - backendRefs:
+          - identifier: main
+            port: 80
