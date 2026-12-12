@@ -10,6 +10,7 @@ helmCharts:
     valuesFile: values.yaml
 resources:
   - resources/external-secret.yaml
+  - resources/external-secret-write-token.yaml
   - resources/migration-job.yaml
 commonAnnotations:
   meta.helm.sh/release-name: *releaseName

@@ -16,6 +16,12 @@ controllers:
                 key: DATABASE_URL
           - name: PORT
             value: "8080"
+          # Required by the backend for POST/PUT/DELETE; it refuses to start without it.
+          - name: WRITE_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: foosball-elo-write-token
+                key: WRITE_TOKEN
         probes:
           liveness:
             enabled: true
