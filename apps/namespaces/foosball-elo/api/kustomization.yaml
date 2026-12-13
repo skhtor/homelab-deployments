@@ -11,7 +11,6 @@ helmCharts:
 resources:
   - resources/external-secret.yaml
   - resources/external-secret-write-token.yaml
-  - resources/migration-job.yaml
 commonAnnotations:
   meta.helm.sh/release-name: *releaseName
   meta.helm.sh/release-namespace: *releaseNamespace
