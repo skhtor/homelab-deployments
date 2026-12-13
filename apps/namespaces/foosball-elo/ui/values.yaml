@@ -33,6 +33,17 @@ route:
     hostnames:
       - foosball.sass.home
     rules:
+      # Live tournament updates are a long-lived server-sent events stream.
+      # Envoy's default 15s route timeout would cut it, so disable it here only.
+      - matches:
+          - path:
+              type: RegularExpression
+              value: ^/api/tournaments/[0-9]+/events$
+        timeouts:
+          request: 0s
+        backendRefs:
+          - name: foosball-elo-api
+            port: 8080
       # /api goes to the API service; everything else to this UI.
       - matches:
           - path:
