@@ -10,7 +10,7 @@ controllers:
           repository: ghcr.io/skhtor/foosball-elo-frontend-public
           # Pinned to the foosball-elo commit CI built. To release: set this to the new
           # commit SHA (CI tags every image with it), merge, then sync the app in Argo CD.
-          tag: 20b22ce4f07c6edec8526863d34a06b765feffbc
+          tag: 4c73d9294b1c7743d2095cb3b4412cf451f6249e
           pullPolicy: IfNotPresent
         resources:
           requests:
