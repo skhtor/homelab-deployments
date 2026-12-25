@@ -1,0 +1,59 @@
+---
+# Read-only spectator build of the foosball UI (leaderboard, tournaments, player
+# pages), for the TV. Private: only reachable through the internal gateway.
+controllers:
+  main:
+    strategy: RollingUpdate
+    containers:
+      "{{ .Release.Name }}":
+        image:
+          repository: ghcr.io/skhtor/foosball-elo-frontend-public
+          tag: latest
+          pullPolicy: Always
+        resources:
+          requests:
+            memory: 32Mi
+            cpu: 50m
+          limits:
+            memory: 64Mi
+            cpu: 100m
+
+service:
+  main:
+    controller: main
+    ports:
+      http:
+        port: 80
+
+route:
+  main:
+    enabled: true
+    parentRefs:
+      - name: internal
+        namespace: networking
+        sectionName: https
+    hostnames:
+      - foosball-public.sass.home
+    rules:
+      # Live tournament updates are a long-lived server-sent events stream.
+      # Envoy's default 15s route timeout would cut it, so disable it here only.
+      - matches:
+          - path:
+              type: RegularExpression
+              value: ^/api/tournaments/[0-9]+/events$
+        timeouts:
+          request: 0s
+        backendRefs:
+          - name: foosball-elo-api
+            port: 8080
+      # /api goes to the API service; everything else to this UI.
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /api
+        backendRefs:
+          - name: foosball-elo-api
+            port: 8080
+      - backendRefs:
+          - identifier: main
+            port: 80
