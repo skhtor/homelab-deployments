@@ -6,8 +6,10 @@ controllers:
       "{{ .Release.Name }}":
         image:
           repository: ghcr.io/skhtor/foosball-elo-backend
-          tag: latest
-          pullPolicy: Always
+          # Pinned to the foosball-elo commit CI built. To release: set this to the new
+          # commit SHA (CI tags every image with it), merge, then sync the app in Argo CD.
+          tag: 20b22ce4f07c6edec8526863d34a06b765feffbc
+          pullPolicy: IfNotPresent
         env:
           - name: DATABASE_URL
             valueFrom:
