@@ -9,6 +9,6 @@ helmCharts:
 - name: nocodb
   releaseName: nocodb
   namespace: agd
-  version: 1.4.0
+  version: 1.10.0
   repo: https://zekker6.github.io/helm-charts
   valuesFile: values.yaml
