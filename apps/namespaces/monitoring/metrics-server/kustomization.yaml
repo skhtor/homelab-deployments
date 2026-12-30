@@ -5,5 +5,5 @@ helmCharts:
 - name: metrics-server
   releaseName: metrics-server
   namespace: monitoring
-  version: 3.13.0
+  version: 3.14.0
   repo: https://kubernetes-sigs.github.io/metrics-server/
