@@ -10,7 +10,7 @@ helmCharts:
 - name: longhorn
   releaseName: longhorn
   namespace: longhorn-system
-  version: 1.11.0
+  version: 1.12.2
   repo: https://charts.longhorn.io
   valuesInline:
     ingress:
@@ -26,3 +26,8 @@ helmCharts:
     # docs recommend disabling it under ArgoCD/Flux.
     preUpgradeChecker:
       jobEnabled: false
+    # Chart 1.12 renders NetworkPolicies whenever restrictInternalTraffic is true
+    # (its default), even with networkPolicies.enabled=false. Keep the previous
+    # behaviour (no policies) so the gateway/UI/metrics traffic is not blocked.
+    networkPolicies:
+      restrictInternalTraffic: false
