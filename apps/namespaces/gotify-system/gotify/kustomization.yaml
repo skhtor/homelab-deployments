@@ -8,7 +8,7 @@ helmCharts:
 - name: gotify
   releaseName: gotify
   namespace: gotify-system
-  version: 0.5.1
+  version: 0.8.1
   repo: https://pmoscode-helm.github.io/gotify/
   valuesInline:
     server:
